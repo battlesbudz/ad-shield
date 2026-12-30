@@ -691,7 +691,7 @@ public class DNSFilterService extends VpnService  {
 			if (android.os.Build.VERSION.SDK_INT >= 16) {
 
 				// Initialize pendingIntent for notification tap
-				Intent notificationIntent = new Intent(this, DNSProxyActivity.class);
+				Intent notificationIntent = new Intent(this, AdShieldActivity.class);
 				pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE);
 
 				if (android.os.Build.VERSION.SDK_INT >= 26)
@@ -704,7 +704,8 @@ public class DNSFilterService extends VpnService  {
 				PendingIntent pause_resume_Intent = PendingIntent.getBroadcast(this, 12345, pause_resume, PendingIntent.FLAG_UPDATE_CURRENT+PendingIntent.FLAG_IMMUTABLE);
 
 				notibuilder
-						.setContentTitle(getResources().getString(R.string.notificationActive))
+						.setContentTitle(getResources().getString(R.string.app_name))
+						.setContentText(getResources().getString(R.string.notificationActive))
 						.setSmallIcon(R.drawable.icon)
 						.setContentIntent(pendingIntent)
 						//.setContentIntent(pause_resume_Intent)
@@ -898,7 +899,8 @@ public class DNSFilterService extends VpnService  {
 			if (!active)
 				txt = getResources().getString(R.string.notificationPaused);
 
-			notibuilder.setContentTitle(txt);
+			notibuilder.setContentTitle(getResources().getString(R.string.app_name));
+			notibuilder.setContentText(txt);
 			if (active)
 				notibuilder.setSmallIcon(R.drawable.icon);
 			else

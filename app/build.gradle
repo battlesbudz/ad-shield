@@ -4,7 +4,9 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId "dnsfilter.android"
+        applicationId "app.adshield.blocker"
+        versionCode 1
+        versionName "0.1.0"
         minSdkVersion 17
         //noinspection EditedTargetSdkVersion
         targetSdkVersion 36
@@ -18,6 +20,17 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+            def signingFile = project.file('../signing.properties')
+            if (signingFile.exists()) {
+                def signingProps = new Properties()
+                signingFile.withInputStream { signingProps.load(it) }
+                signingConfig signingConfigs.create('localRelease') {
+                    storeFile project.file(signingProps.getProperty('storeFile'))
+                    storePassword signingProps.getProperty('storePassword')
+                    keyAlias signingProps.getProperty('keyAlias')
+                    keyPassword signingProps.getProperty('keyPassword')
+                }
+            }
         }
     }
     namespace 'dnsfilter.android'

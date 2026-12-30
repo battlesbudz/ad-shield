@@ -38,6 +38,8 @@ obj/
 *.log
 app/release/output-metadata.json
 app/release/
+signing.properties
+*.keystore
 build.gradle
 gradle.properties
 gradle/wrapper/gradle-wrapper.properties

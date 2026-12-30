@@ -328,7 +328,7 @@ public class DNSProxyActivity extends Activity
 			} catch (IOException e){
 				addToLogView(e.toString()+"\n");
 			}
-			setTitle("personalDNSfilter V" + version + " (Connections:" + connCnt + ")");
+			setTitle("Ad Shield");
 			dnsField.setText(lastDNS);
 		}
 	}
@@ -421,7 +421,7 @@ public class DNSProxyActivity extends Activity
 
 				// 4. add custom title on API >=35 as build in title is removed
 				titleView = new TextView(this);
-				titleView.setText("personalDNSfilter");
+				titleView.setText("Ad Shield");
 				titleView.setTextSize(16);
 				titleView.setSingleLine(true);
 				titleView.setEllipsize(TextUtils.TruncateAt.END);
@@ -465,7 +465,7 @@ public class DNSProxyActivity extends Activity
 			if (logTxt != null)
 				logOutView.setText(logTxt);
 			else
-				logOutView.setText(fromHtml("<strong><em>****This is personalDNSfilter V+" + DNSFilterManager.VERSION + "****</em></strong><br><br>"));
+				logOutView.setText(fromHtml("<strong><em>****Ad Shield****</em></strong><br><br>"));
 
 			logOutView.setKeyListener(null);
 			logOutView.setCustomSelectionActionModeCallback(this);
@@ -482,7 +482,7 @@ public class DNSProxyActivity extends Activity
 			} catch (IOException e) {
 				addToLogView(e.toString() + "\n");
 			}
-			setTitle("personalDNSfilter V" + version + " (Connections:" + connCnt + ")");
+			setTitle("Ad Shield");
 
 			ConfigUtil.HostFilterList[] cfgEntries = null;
 			String filterCategory = null;
@@ -696,11 +696,29 @@ public class DNSProxyActivity extends Activity
 				}
 				initAppAndStartup();
 			}
+			openRequestedSection();
 
 		} catch (RuntimeException e) {
 			dump(e);
 			throw e;
 		}
+	}
+
+	private void openRequestedSection() {
+		String section = getIntent().getStringExtra("OPEN_SECTION");
+		if ("bypass".equals(section)) {
+			advancedConfigCheck.setChecked(true);
+			appWhiteListCheck.setChecked(true);
+			handleAdvancedConfig(appWhiteListCheck);
+			appWhiteListScroll.post(() -> appWhiteListScroll.requestFocus());
+		} else if ("log".equals(section)) {
+			findViewById(R.id.logScroll).post(() -> {
+				View log = findViewById(R.id.logScroll);
+				log.requestFocus();
+				((android.widget.ScrollView) log).fullScroll(View.FOCUS_DOWN);
+			});
+		}
+		getIntent().removeExtra("OPEN_SECTION");
 	}
 
 	@Override
@@ -1104,7 +1122,7 @@ public class DNSProxyActivity extends Activity
 
 					enableAdFilterCheck.setChecked(Boolean.parseBoolean(config.getConfigValue("filterActive", "true")));
 
-					enableAutoStartCheck.setChecked(Boolean.parseBoolean(config.getConfigValue("AUTOSTART", "false")));
+					 enableAutoStartCheck.setChecked(Boolean.parseBoolean(config.getConfigValue("AUTOSTART", "true")));
 
 					enableCloakProtectCheck.setChecked(Boolean.parseBoolean(config.getConfigValue("checkCNAME", "true")));
 
@@ -1681,7 +1699,7 @@ public class DNSProxyActivity extends Activity
 			// ForegroundServiceDidNotStartInTimeException on loaded devices.
 			new Handler(Looper.getMainLooper()).postDelayed(() -> {
 				startup();
-				Logger.getLogger().message("personalDNSfilter restarted!");
+				Logger.getLogger().message("Ad Shield restarted.");
 				loadAndApplyConfig(false);
 			}, 500);
 		}

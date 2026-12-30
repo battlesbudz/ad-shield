@@ -51,7 +51,9 @@ public class BootUpReceiver extends BroadcastReceiver {
 
 		AndroidEnvironment.initEnvironment(context);
 		Properties config = getConfig();
-		if (config != null && Boolean.parseBoolean(config.getProperty("AUTOSTART", "false"))) {
+		if (config == null)
+			config = new Properties();
+		if (Boolean.parseBoolean(config.getProperty("AUTOSTART", "true"))) {
 
 			boolean proxyOnAndroid = Boolean.parseBoolean(config.getProperty("dnsProxyOnAndroid", "false"));
 			boolean vpnAndProxy = Boolean.parseBoolean(config.getProperty("vpnInAdditionToProxyMode", "false"));

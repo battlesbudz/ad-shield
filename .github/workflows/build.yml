@@ -1,0 +1,70 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+      - name: Configure release signing when key is available
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            KEYSTORE_PATH="$RUNNER_TEMP/ad-shield-release.keystore"
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_PATH"
+            {
+              printf 'storeFile=%s\n' "$KEYSTORE_PATH"
+              printf 'storePassword=%s\n' "$KEYSTORE_PASSWORD"
+              printf 'keyAlias=%s\n' "$KEY_ALIAS"
+              printf 'keyPassword=%s\n' "$KEY_PASSWORD"
+            } > signing.properties
+          fi
+      - name: Build release APK
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Prepare APK and metadata
+        run: |
+          APK="$(find app/build/outputs/apk/release -name '*.apk' -print -quit)"
+          cp "$APK" ad-shield-0.1.0.apk
+          ls -lh ad-shield-0.1.0.apk
+          sha256sum ad-shield-0.1.0.apk
+          AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          if [ -x "$AAPT2" ]; then
+            "$AAPT2" dump permissions ad-shield-0.1.0.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ad-shield-0.1.0
+          path: ad-shield-0.1.0.apk
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES='Ad Shield is a small DNS ad blocker for Android. This working name fork is based on personalDNSfilter by Ingo Zenz and is licensed under GPL-2.0.'
+          if gh release view v0.1.0 >/dev/null 2>&1; then
+            gh release edit v0.1.0 --title 'Ad Shield 0.1.0' --notes "$NOTES"
+            gh release upload v0.1.0 ad-shield-0.1.0.apk --clobber
+          else
+            gh release create v0.1.0 ad-shield-0.1.0.apk --title 'Ad Shield 0.1.0' --notes "$NOTES"
+          fi
