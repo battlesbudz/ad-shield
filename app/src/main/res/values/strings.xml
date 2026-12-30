@@ -6,6 +6,7 @@
   <string name="main_status_off">Blocking is off</string>
   <string name="main_switch">Blocking</string>
   <string name="setup_checklist">Setup checklist</string>
+  <string name="xray_button">X-ray: where apps talk</string>
   <string name="apps_bypass">Apps that bypass</string>
   <string name="blocked_log">Blocked log</string>
   <string name="advanced_settings">Advanced settings</string>
