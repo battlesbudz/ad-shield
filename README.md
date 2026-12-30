@@ -8,7 +8,7 @@ The Fix-it Doctor uses recent per-app blocked-site attribution to offer a 10-min
 
 The Fold 6 field test reported version 0.1.0 installed, easy permissions, the VPN key icon, and a few minutes of Mystery Dumpling play with no ads. The blocked log showed blocked traffic. Reboot proof is pending.
 
-APK size: 0.1.0 was 634K. 0.2.0 APK size: measured at release.
+APK size: 0.1.0 was 634K (649,019 bytes); 0.2.0 was 650K (664,625 bytes), a +15,606-byte increase for the Fix-it Doctor, under the 700K target.
 
 ## First-time setup
 
