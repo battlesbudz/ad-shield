@@ -1,14 +1,32 @@
 # Ad Shield
 
-Ad Shield is licensed under GPL-2.0 and is based on [personalDNSfilter](https://github.com/IngoZenz/personaldnsfilter) by Ingo Zenz.
+Ad Shield is a personal experiment by a parent of two children. One begged for an ad blocker; the younger one rage-quits when ads interrupt a game. Games the kids like became so bloated with ads that they were nearly unplayable, and downloads are sold with ads in them. Parents often cannot tell which servers a game contacts. This project tries to flag fishy and known-bad addresses and notify a parent when an indicator appears.
 
-Ad Shield is a small Android app that blocks many ad and tracking domains for games and other apps. Turn blocking on with the main switch. If a game breaks or rewards do not appear, open **This game broke**.
+The device is a small, slow tablet. The priorities are a small app, safety, transparency, and blocking that actually works. X-ray records destination counters on-device; it does not use an account, cloud service, or analytics.
 
-The Fix-it Doctor uses recent per-app blocked-site attribution to offer a 10-minute fix for selected domains or a 60-second reward pass that allows all sites for one app. Fixes auto-revert after expiry; kept fixes remain until removed. It offers at most 25 domains, and excludes hosts downloaded from malware-only sources. Android may report a shared system owner, and attribution is unavailable on Android versions below 10.
+Ad Shield is licensed under GPL-2.0 and is based on [personalDNSfilter](https://github.com/IngoZenz/personaldnsfilter) by Ingo Zenz. The `stalkerware-indicators` list is from [AssoEchap/stalkerware-indicators](https://github.com/AssoEchap/stalkerware-indicators), licensed CC BY 4.0.
 
-The Fold 6 field test reported version 0.1.0 installed, easy permissions, the VPN key icon, and a few minutes of Mystery Dumpling play with no ads. The blocked log showed blocked traffic. Reboot proof is pending.
+## X-ray
 
-APK size: 0.1.0 was 634K (649,019 bytes); 0.2.0 was 650K (664,625 bytes), a +15,606-byte increase for the Fix-it Doctor, under the 700K target.
+Open **X-ray: where apps talk** from the main screen. It groups DNS destinations by the app attribution already used by Fix-it Doctor. X-ray keeps app first/last seen times, category counts, and up to 200 domains per app for 30 days in the app work directory. Writes are batched and throttled.
+
+Allowed traffic is recorded only when the existing 10-second connection-owner cache has a recent entry. X-ray does not make a new `getConnectionOwnerUid` call on an allowed-query cache miss. That keeps the DNS path responsive on a slow device, but means some allowed traffic can be absent. Blocked traffic can use the owner lookup already needed by Doctor. Attribution can be missing on older Android versions or when Android reports a shared system owner.
+
+Categories use these exact rules, in order: a domain found in `MALWARESOURCES.TXT` is **known-bad** and names its catching list; otherwise a suffix match in the bundled company map uses that map's ads or trackers category; otherwise a blocked domain is **ads**; otherwise it is **unknown**. Company matching is suffix-only on DNS label boundaries. Unmapped domains stay unknown. Known-bad lists are blocking lists too, so enabling one can block its domains; this does not add a separate X-ray blocking rule.
+
+X-ray lists requested and granted camera, microphone, location, contacts, and storage permissions. A flag is a reason to look, not an accusation. Known-bad notifications are limited to one per app per day, respect each app's mute switch and Android notification permission. Other activity appears in the in-app digest.
+
+## Limits
+
+Ad Shield sees DNS domain names and the app Android attributes to a request. It cannot see inside encrypted traffic. It cannot prove a negative: an app may use its own encrypted DNS, direct IP addresses, or a domain that also serves ordinary traffic. **No known-bad destinations seen** means only that no matching destination was recorded. It never means an app is safe or has no spyware.
+
+## Fix-it Doctor
+
+Fix-it Doctor uses recent per-app blocked-site attribution to offer a 10-minute fix for selected domains or a 60-second reward pass that allows all sites for one app. Fixes auto-revert after expiry; kept fixes remain until removed. Doctor offers at most 25 domains and excludes hosts downloaded from malware-only sources. Attribution is unavailable on Android versions below 10 and can be ambiguous for shared system owners.
+
+## APK size
+
+Version 0.2.0: 664,610 bytes. The target for 0.3.0 is under 764,610 bytes. Version 0.3.0: measured at release (update this one line with the CI artifact size).
 
 ## First-time setup
 
@@ -16,7 +34,9 @@ APK size: 0.1.0 was 634K (649,019 bytes); 0.2.0 was 650K (664,625 bytes), a +15,
 2. Open **Setup checklist**. In VPN settings, tap the gear next to Ad Shield and turn on **Always-on VPN**.
 3. Set the app battery use to **Unrestricted** so Android is less likely to stop it in the background.
 
-Autostart and filtering are enabled in the fresh-install configuration. The bundled filter sources update every seven days. Existing saved configuration is kept when upgrading.
+Autostart and filtering are enabled in the fresh-install configuration. The bundled filter sources update every seven days. Existing saved configuration is kept when upgrading, so existing list selections are not changed. Fresh installs enable the existing NetAPI compromised source and the AssoEchap stalkerware-indicators source; these malware-only sources populate `MALWAREHOSTS.TXT` for Doctor exclusion and `MALWARESOURCES.TXT` for X-ray source names. To opt in on an existing installation, enable these sources in list settings.
+
+The AssoEchap source is downloaded from https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/master/generated/hosts. It is a plain domain-per-line list accepted by the existing host parser.
 
 ## Build
 
@@ -26,6 +46,4 @@ Use JDK 17 and Android SDK platform 36 with build-tools 36.0.0. Then run:
 ./gradlew assembleRelease
 ```
 
-A local release can use `../signing.properties` with `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`. If that file is absent, Gradle configures an unsigned release build.
-
-The GitHub Actions workflow builds on pushes to `master` and on manual runs. Optional repository secrets `KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` enable signing. The workflow runs unit tests, uploads the APK artifact, and publishes it to the `v0.2.0` GitHub release.
+A local release can use `../signing.properties` with `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`. If that file is absent, Gradle configures an unsigned release build. CI handles release signing and publishes the APK.

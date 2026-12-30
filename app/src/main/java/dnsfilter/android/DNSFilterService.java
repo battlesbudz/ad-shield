@@ -361,6 +361,8 @@ public class DNSFilterService extends VpnService  {
 									final String cacheKey = parsedPacket.getSourcePort()+":"+parsedPacket.getDestPort();
 									new Thread(new DNSResolver(parsedPacket, out, new DNSResponsePatcher.OwnerResolver() {
 										public String resolve() { return resolveOwner(cacheKey, local, remote); }
+						public String cached() { return cachedOwner(cacheKey); }
+						public void record(String pkg, String host, boolean blocked) { XRay.get(DNSFilterService.this).record(DNSFilterService.this, pkg, host, blocked, System.currentTimeMillis()); }
 									})).start();
 								}
 							}
@@ -392,6 +394,8 @@ public class DNSFilterService extends VpnService  {
 		}
 
 	}
+
+	private String cachedOwner(String key) { long now=System.currentTimeMillis(); long[] cached=ownerCache.get(key); return cached!=null && now-cached[0]<10000 ? (cached[1]<0?null:packageForUid((int)cached[1])) : null; }
 
 	private String resolveOwner(String key, InetSocketAddress local, InetSocketAddress remote) {
 		if (Build.VERSION.SDK_INT < 29) return null;
@@ -713,6 +717,7 @@ public class DNSFilterService extends VpnService  {
 	@Override
 	public int onStartCommand(Intent intent, int flags, int startId) {
 
+		XRay.get(this).warmUp(this);
 		SERVICE = intent;
 		INSTANCE = this;
 
@@ -1054,6 +1059,7 @@ public class DNSFilterService extends VpnService  {
 	@Override
 	public void onDestroy() {
 		Logger.getLogger().logLine("destroyed");
+		XRay.get(this).save(System.currentTimeMillis());
 		shutdown();
 		super.onDestroy();
 	}

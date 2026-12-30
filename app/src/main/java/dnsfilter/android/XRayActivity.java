@@ -1,0 +1,32 @@
+package dnsfilter.android;
+
+import android.app.Activity;
+import android.content.*;
+import android.content.pm.*;
+import android.os.Bundle;
+import android.widget.*;
+import dnsfilter.XRayStore;
+import java.text.DateFormat;
+import java.util.*;
+
+/** On-device destination summaries. */
+public final class XRayActivity extends Activity {
+    private XRay xray; private String selected;
+    @Override protected void onCreate(Bundle b){super.onCreate(b);AndroidEnvironment.initEnvironment(this);xray=XRay.get(this);if(b!=null)selected=b.getString("pkg");}
+    @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putString("pkg",selected);}
+    @Override protected void onResume(){super.onResume();render();}
+    private void render(){LinearLayout root=new LinearLayout(this);root.setPadding(20,20,20,20);root.setOrientation(1);ScrollView scroll=new ScrollView(this);scroll.addView(root);TextView title=new TextView(this);title.setText("X-ray: where apps talk");title.setTextSize(24);root.addView(title);List<XRayStore.App> apps=xray.snapshot(System.currentTimeMillis());TextView digest=new TextView(this);digest.setText(XRayStore.digest(apps));root.addView(digest);long knownBadTotal=0;for(XRayStore.App item:apps)knownBadTotal+=item.knownBad;TextView status=new TextView(this);if(knownBadTotal==0)status.setText("No known-bad destinations seen");root.addView(status);
+        if(selected==null){button(root,"Share all-apps summary",()->share(summary(apps)));for(XRayStore.App a:apps)appButton(root,a,()->{selected=a.packageName;render();});if(apps.isEmpty()){TextView empty=new TextView(this);empty.setText("No app destinations have been attributed yet. Some allowed destinations may be missing when Android cannot match a recent request to an app.");root.addView(empty);}}
+        else {XRayStore.App a=find(apps,selected);if(a==null){selected=null;render();return;}button(root,"Back to apps",()->{selected=null;render();});TextView card=new TextView(this);card.setText(label(a.packageName)+"\n"+a.packageName+"\nFirst seen: "+date(a.firstSeen)+"\nLast seen: "+date(a.lastSeen)+"\nAds: "+a.ads+" · trackers: "+a.trackers+" · unknown: "+a.unknown+" · known-bad: "+a.knownBad+"\nTop companies: "+companies(a)+"\nSensitive permissions held: "+permissions(a.packageName)+"\n"+reasons(a)+"\nA flag is a reason to look, not an accusation.");root.addView(card);Switch mute=new Switch(this);mute.setText("Mute known-bad notifications");mute.setChecked(a.muted);root.addView(mute);mute.setOnCheckedChangeListener((v,c)->{xray.mute(a.packageName,c);});button(root,"Share this app report",()->share("App: "+label(a.packageName)+" ("+a.packageName+")\n"+XRayStore.export(a)));for(XRayStore.Domain d:a.domains){String text=d.host+" · "+d.count+" · "+date(d.lastSeen)+" · "+d.category+(d.company==null?"":" / "+d.company)+" · "+(d.blocked?"blocked":"allowed")+(d.list==null?"":" · catching list: "+d.list);TextView line=new TextView(this);line.setText(text);line.setPadding(0,12,0,12);root.addView(line);}}
+        setContentView(scroll);}
+    private String summary(List<XRayStore.App> apps){StringBuilder b=new StringBuilder("X-ray app summary\nA flag is a reason to look, not an accusation.\n");for(XRayStore.App a:apps){b.append(label(a.packageName)).append(" (").append(a.packageName).append(") · known-bad ").append(a.knownBad).append(" · ads ").append(a.ads).append(" · trackers ").append(a.trackers).append(" · unknown ").append(a.unknown).append('\n');for(XRayStore.Domain d:a.domains)if("known-bad".equals(d.category))b.append("  ").append(d.host).append(" · ").append(label(a.packageName)).append(" · ").append(date(d.lastSeen)).append(" · count ").append(d.count).append(" · ").append(d.blocked?"blocked":"allowed").append(d.list==null?"":" · catching list: "+d.list).append('\n');}return b.toString();}
+    private XRayStore.App find(List<XRayStore.App>a,String p){for(XRayStore.App x:a)if(x.packageName.equals(p))return x;return null;}
+    private String reasons(XRayStore.App a){String p=permissions(a.packageName);if((p.contains("CAMERA")||p.contains("RECORD_AUDIO")||p.contains("LOCATION")||p.contains("CONTACTS"))&&a.unknown>0)return "Can use a sensitive permission and talked to an unknown server.";if(a.knownBad>0)return "A known-bad destination matched a list; review the exact domain and outcome below.";return "Review destinations and permissions in context.";}
+    private String companies(XRayStore.App a){LinkedHashSet<String>s=new LinkedHashSet<String>();for(XRayStore.Domain d:a.domains)if(d.company!=null)s.add(d.company);return s.isEmpty()?"none mapped":s.toString();}
+    private String permissions(String pkg){StringBuilder b=new StringBuilder();try{PackageInfo p=getPackageManager().getPackageInfo(pkg,PackageManager.GET_PERMISSIONS);if(p.requestedPermissions!=null)for(int i=0;i<p.requestedPermissions.length;i++){String name=p.requestedPermissions[i];boolean sensitive=name.contains("CAMERA")||name.contains("RECORD_AUDIO")||name.contains("LOCATION")||name.contains("CONTACTS")||name.contains("EXTERNAL_STORAGE")||name.contains("READ_MEDIA");if(!sensitive)continue;boolean granted=getPackageManager().checkPermission(name,pkg)==PackageManager.PERMISSION_GRANTED;if(granted){if(b.length()>0)b.append(", ");b.append(name.substring(name.lastIndexOf('.')+1));}}}catch(Exception ignored){}return b.length()==0?"none of the checked permissions":""+b;}
+    private String label(String p){try{return getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(p,0)).toString();}catch(Exception e){return p;}}
+    private String date(long n){return n==0?"—":DateFormat.getDateTimeInstance().format(new Date(n));}
+    private void share(String text){Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");i.putExtra(Intent.EXTRA_TEXT,text);startActivity(Intent.createChooser(i,"Share report"));}
+    private void appButton(LinearLayout root,XRayStore.App a,Runnable r){Button b=new Button(this);b.setText(label(a.packageName)+" · known-bad "+a.knownBad+" · ads "+a.ads+" · trackers "+a.trackers+" · unknown "+a.unknown);try{android.graphics.drawable.Drawable icon=getPackageManager().getApplicationIcon(a.packageName);b.setCompoundDrawablesWithIntrinsicBounds(icon,null,null,null);}catch(Exception ignored){}root.addView(b);b.setOnClickListener(v->r.run());}
+    private void button(LinearLayout l,String text,Runnable r){Button b=new Button(this);b.setText(text);l.addView(b);b.setOnClickListener(v->r.run());}
+}

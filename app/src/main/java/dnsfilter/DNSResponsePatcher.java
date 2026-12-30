@@ -44,7 +44,7 @@ public class DNSResponsePatcher {
 	private static boolean checkIP = false;
 	private static boolean checkCNAME = true;
 	private static volatile DoctorStore DOCTOR_STORE;
-	public interface OwnerResolver { String resolve(); }
+	public interface OwnerResolver { String resolve(); String cached(); void record(String pkg,String host,boolean blocked); }
 	private static final ThreadLocal<OwnerResolver> OWNER_RESOLVER = new ThreadLocal<OwnerResolver>();
 	private static final ThreadLocal<String> CURRENT_OWNER = new ThreadLocal<String>();
 	private static final ThreadLocal<Boolean> OWNER_RESOLVED = new ThreadLocal<Boolean>();
@@ -110,8 +110,13 @@ public class DNSResponsePatcher {
 				//therefore we just check the filter on the query host and thus we'll disallow also all cname redirects.
 				//This seems to work well - however is not 100% correct!
 
-				if (type == 1 || type == 28)
+				if (type == 1 || type == 28) {
 					filter = filter || filter(queryHost, true);
+					OwnerResolver resolver = OWNER_RESOLVER.get();
+					String attributed = CURRENT_OWNER.get();
+					if (attributed == null && resolver != null) { attributed = resolver.cached(); if (attributed != null) CURRENT_OWNER.set(attributed); }
+					if (attributed != null && resolver != null) resolver.record(attributed, queryHost, filter);
+				}
 
 				short clss = buf.getShort(); // query class
 
