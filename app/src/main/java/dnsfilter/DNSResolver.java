@@ -53,6 +53,7 @@ public class DNSResolver implements Runnable {
 	private DatagramSocket replySocket;
 
 	private boolean datagramPacketMode = false;
+	private DNSResponsePatcher.OwnerResolver ownerResolver;
 
 
 	private static boolean enableLocalResolver = false;
@@ -69,6 +70,10 @@ public class DNSResolver implements Runnable {
 
 		this.udpRequestPacket = udpRequestPacket;
 		this.responseOut = reponseOut;
+	}
+	public DNSResolver(UDPPacket udpRequestPacket, OutputStream reponseOut, DNSResponsePatcher.OwnerResolver ownerResolver) {
+		this(udpRequestPacket, reponseOut);
+		this.ownerResolver = ownerResolver;
 	}
 
 	//for non Android usage based on DatagramPacket
@@ -248,8 +253,10 @@ public class DNSResolver implements Runnable {
 			}
 			if (datagramPacketMode)
 				processDatagramPackageMode();
-			else
+			else {
+				DNSResponsePatcher.setOwnerResolver(ownerResolver);
 				processIPPackageMode();
+			}
 
 			IO_ERROR=false;
 
@@ -270,6 +277,7 @@ public class DNSResolver implements Runnable {
 		} catch (Exception e) {
 			Logger.getLogger().logException(e);
 		} finally {
+			DNSResponsePatcher.clearOwner();
 			synchronized (CNT_SYNC) {
 				THR_COUNT--;
 			}

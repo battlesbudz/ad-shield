@@ -716,6 +716,7 @@ public class DNSFilterManager extends ConfigurationAccess  {
 				ExecutionEnvironment.getEnvironment().wakeLock(); //ensure device stays awake until filter update is completed
 
 				OutputStream out = new FileOutputStream(getPath() + filterhostfile + ".tmp");
+				OutputStream malwareOut = new FileOutputStream(getPath() + "MALWAREHOSTS.TXT.tmp");
 				out.write((DOWNLOADED_FF_PREFIX + new Date() + "from URLs: " + filterReloadURL + "\n").getBytes());
 
 				// Force TLS for Android version below Build.VERSION_CODES.LOLLIPOP (21)
@@ -723,6 +724,18 @@ public class DNSFilterManager extends ConfigurationAccess  {
 						&& Integer.parseInt(ExecutionEnvironment.getEnvironment().getEnvironmentVersion())<21;
 
 				StringTokenizer urlTokens = new StringTokenizer(filterReloadURL, ";");
+				String[] ids = config.getProperty("filterAutoUpdateURL_IDs", "").split(";");
+				String[] allUrls = config.getProperty("filterAutoUpdateURL", "").split(";");
+				String[] switches = config.getProperty("filterAutoUpdateURL_switchs", "").split(";");
+				Vector<Boolean> malwareSources = new Vector<Boolean>();
+				for (int j=0;j<allUrls.length;j++) {
+					if (allUrls[j].trim().length()==0) continue;
+					boolean active = j>=switches.length || switches[j].trim().length()==0 || Boolean.parseBoolean(switches[j].trim());
+					if (!active) continue;
+					String id = j<ids.length ? ids[j].trim().toLowerCase() : "";
+					// Mixed ad+malware lists are excluded because they hide ordinary ad domains from Doctor offers.
+					malwareSources.add(Boolean.valueOf(id.contains("(malware)") || id.contains("spam404") || id.contains("urlhaus") || id.contains("phishing") || id.contains("compromised")));
+				}
 
 				int urlCnt = urlTokens.countTokens();
 				int count = 0;
@@ -730,6 +743,7 @@ public class DNSFilterManager extends ConfigurationAccess  {
 
 				for (int i = 0; i < urlCnt; i++) {
 					String urlStr = urlTokens.nextToken().trim();
+					boolean malwareOnly = i < malwareSources.size() && malwareSources.get(i).booleanValue();
 					int skippedWildcard = 0;
 					try {
 						if (!urlStr.equals("")) {
@@ -781,12 +795,15 @@ public class DNSFilterManager extends ConfigurationAccess  {
 										if (r[0] == 1) { //wildcard included
 											if (host.startsWith("*.") & host.lastIndexOf("*") == 0) {//wildcard, support only *.<host> entries
 												host = host.substring(2);
-												out.write((host + "\n").getBytes());												successfullRead = true;
+												out.write((host + "\n").getBytes());
+									if (malwareOnly) malwareOut.write((host + "\n").getBytes());
+												successfullRead = true;
 												count++;
 											} else skippedWildcard++;
 										}
 										else {
 											out.write((host + "\n").getBytes());
+									if (malwareOnly) malwareOut.write((host + "\n").getBytes());
 											count++;
 										}
 									}
@@ -803,6 +820,7 @@ public class DNSFilterManager extends ConfigurationAccess  {
 								Logger.getLogger().message("Filter update aborted!");
 								out.flush();
 								out.close();
+								malwareOut.close();
 								return false;
 							}
 							if (skippedWildcard != 0)
@@ -814,6 +832,7 @@ public class DNSFilterManager extends ConfigurationAccess  {
 						downLoadError = true;
 						if (i == urlCnt-1 &&!successfullRead) {
 							out.close();
+								malwareOut.close();
 							downLoadError = false; //general Error like no Internet
 							throw eio;
 						}
@@ -828,6 +847,11 @@ public class DNSFilterManager extends ConfigurationAccess  {
 				reloadUrlChanged = false;
 				out.flush();
 				out.close();
+				malwareOut.flush();
+				malwareOut.close();
+				File malwareFile = new File(getPath()+"MALWAREHOSTS.TXT");
+				if (malwareFile.exists()) malwareFile.delete();
+				new File(getPath()+"MALWAREHOSTS.TXT.tmp").renameTo(malwareFile);
 
 				File ffile = new File(getPath() + filterhostfile);
 

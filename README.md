@@ -1,8 +1,14 @@
 # Ad Shield
 
-Ad Shield is a small Android app that blocks many ad and tracking domains for games and other apps. Turn blocking on with the main switch. If an app stops working or rewards do not appear, add that app under **Apps that bypass**.
+Ad Shield is licensed under GPL-2.0 and is based on [personalDNSfilter](https://github.com/IngoZenz/personaldnsfilter) by Ingo Zenz.
 
-Ad Shield is based on [personalDNSfilter](https://github.com/IngoZenz/personaldnsfilter) by Ingo Zenz and is licensed under GPL-2.0. The original DNS and VPN engine is retained. This fork adds a simpler home screen, a setup checklist, clearer paths to the existing bypass selector and request log, Ad Shield branding, fresh-install defaults, and a release build workflow.
+Ad Shield is a small Android app that blocks many ad and tracking domains for games and other apps. Turn blocking on with the main switch. If a game breaks or rewards do not appear, open **This game broke**.
+
+The Fix-it Doctor uses recent per-app blocked-site attribution to offer a 10-minute fix for selected domains or a 60-second reward pass that allows all sites for one app. Fixes auto-revert after expiry; kept fixes remain until removed. It offers at most 25 domains, and excludes hosts downloaded from malware-only sources. Android may report a shared system owner, and attribution is unavailable on Android versions below 10.
+
+The Fold 6 field test reported version 0.1.0 installed, easy permissions, the VPN key icon, and a few minutes of Mystery Dumpling play with no ads. The blocked log showed blocked traffic. Reboot proof is pending.
+
+APK size: 0.1.0 was 634K. 0.2.0 APK size: measured at release.
 
 ## First-time setup
 
@@ -22,4 +28,4 @@ Use JDK 17 and Android SDK platform 36 with build-tools 36.0.0. Then run:
 
 A local release can use `../signing.properties` with `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`. If that file is absent, Gradle configures an unsigned release build.
 
-The GitHub Actions workflow builds on pushes to `master` and on manual runs. Optional repository secrets `KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` enable signing. The workflow uploads the APK artifact and publishes it to the `v0.1.0` GitHub release.
+The GitHub Actions workflow builds on pushes to `master` and on manual runs. Optional repository secrets `KEYSTORE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` enable signing. The workflow runs unit tests, uploads the APK artifact, and publishes it to the `v0.2.0` GitHub release.

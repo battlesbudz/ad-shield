@@ -40,6 +40,7 @@ import android.net.VpnService;
 import android.os.Build;
 import android.os.ParcelFileDescriptor;
 import android.os.StrictMode;
+import android.system.OsConstants;
 
 import java.io.DataOutputStream;
 import java.io.File;
@@ -52,6 +53,7 @@ import java.net.DatagramSocket;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
 import java.net.Socket;
 import java.net.UnknownHostException;
@@ -60,12 +62,14 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.StringTokenizer;
 import java.util.Vector;
+import java.util.concurrent.ConcurrentHashMap;
 
 import dnsfilter.ConfigurationAccess;
 import dnsfilter.DNSCommunicator;
 import dnsfilter.DNSFilterManager;
 import dnsfilter.DNSFilterProxy;
 import dnsfilter.DNSResolver;
+import dnsfilter.DNSResponsePatcher;
 import dnsfilter.DNSServer;
 import ip.IPPacket;
 import ip.UDPPacket;
@@ -104,6 +108,7 @@ public class DNSFilterService extends VpnService  {
 	private static int startCounter = 0;
 
 	private boolean blocking = false;
+	private final ConcurrentHashMap<String, long[]> ownerCache = new ConcurrentHashMap<String, long[]>();
 	private VPNRunner vpnRunner=null;
 	boolean manageDNSCryptProxy = false;
 	boolean dnsCryptProxyStartTriggered = false;
@@ -350,8 +355,14 @@ public class DNSFilterService extends VpnService  {
 								if (parsedPacket.checkCheckSum() != 0)
 									throw new IOException("UDP packet checksum error!");
 
-								if (!skip)
-									new Thread(new DNSResolver(parsedPacket, out)).start();
+								if (!skip) {
+									final InetSocketAddress local = new InetSocketAddress(IPPacket.int2ip(parsedPacket.getSourceIP()), parsedPacket.getSourcePort());
+									final InetSocketAddress remote = new InetSocketAddress(IPPacket.int2ip(parsedPacket.getDestIP()), parsedPacket.getDestPort());
+									final String cacheKey = parsedPacket.getSourcePort()+":"+parsedPacket.getDestPort();
+									new Thread(new DNSResolver(parsedPacket, out, new DNSResponsePatcher.OwnerResolver() {
+										public String resolve() { return resolveOwner(cacheKey, local, remote); }
+									})).start();
+								}
 							}
 						} catch (IOException e) {
 							Logger.getLogger().logLine("IOEXCEPTION: " + e.toString());
@@ -381,6 +392,24 @@ public class DNSFilterService extends VpnService  {
 		}
 
 	}
+
+	private String resolveOwner(String key, InetSocketAddress local, InetSocketAddress remote) {
+		if (Build.VERSION.SDK_INT < 29) return null;
+		long now = System.currentTimeMillis();
+		long[] cached = ownerCache.get(key);
+		if (cached != null && now-cached[0] < 10000) return cached[1] < 0 ? null : packageForUid((int)cached[1]);
+		try {
+			ConnectivityManager cm = (ConnectivityManager)getSystemService(CONNECTIVITY_SERVICE);
+			int uid = cm.getConnectionOwnerUid(OsConstants.IPPROTO_UDP, local, remote);
+			String[] packages = getPackageManager().getPackagesForUid(uid);
+			String pkg = packages == null || packages.length == 0 ? null : packages[0];
+			if (ownerCache.size() >= 512) ownerCache.clear();
+			ownerCache.put(key, new long[]{now, pkg == null ? -1 : uid});
+			// Android may attribute a query to a shared system UID; that owner is not necessarily a single app.
+			return pkg;
+		} catch (Exception ignored) { return null; }
+	}
+	private String packageForUid(int uid) { try { String[] p=getPackageManager().getPackagesForUid(uid); return p==null||p.length==0?null:p[0]; } catch(Exception e){return null;} }
 
 
 	@TargetApi(Build.VERSION_CODES.LOLLIPOP)
@@ -793,6 +822,7 @@ public class DNSFilterService extends VpnService  {
 			return true;
 		}
 		AndroidEnvironment.initEnvironment(this);
+		Doctor.get(this);
 		StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder().build());
 		try {
 			DNSFILTER = DNSFilterManager.getInstance();

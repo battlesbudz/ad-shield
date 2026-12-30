@@ -43,6 +43,15 @@ public class DNSResponsePatcher {
 	private static long filterCnt=0;
 	private static boolean checkIP = false;
 	private static boolean checkCNAME = true;
+	private static volatile DoctorStore DOCTOR_STORE;
+	public interface OwnerResolver { String resolve(); }
+	private static final ThreadLocal<OwnerResolver> OWNER_RESOLVER = new ThreadLocal<OwnerResolver>();
+	private static final ThreadLocal<String> CURRENT_OWNER = new ThreadLocal<String>();
+	private static final ThreadLocal<Boolean> OWNER_RESOLVED = new ThreadLocal<Boolean>();
+	private static final ThreadLocal<Boolean> DOCTOR_ALLOWED = new ThreadLocal<Boolean>();
+	public static void setDoctorStore(DoctorStore store) { DOCTOR_STORE = store; }
+	public static void setOwnerResolver(OwnerResolver resolver) { OWNER_RESOLVER.set(resolver); CURRENT_OWNER.remove(); OWNER_RESOLVED.set(Boolean.FALSE); }
+	public static void clearOwner() { OWNER_RESOLVER.remove(); CURRENT_OWNER.remove(); OWNER_RESOLVED.remove(); DOCTOR_ALLOWED.remove(); }
 
 
 	static {
@@ -176,11 +185,25 @@ public class DNSResponsePatcher {
 
 	protected static boolean filter(String host, boolean log) {
 		boolean result;
+		DOCTOR_ALLOWED.set(Boolean.FALSE);
+		DoctorStore store = DOCTOR_STORE;
+		String owner = CURRENT_OWNER.get();
+		if (!Boolean.TRUE.equals(OWNER_RESOLVED.get()) && store != null && host != null) {
+			boolean needsOwner = store.hasActiveRules(System.currentTimeMillis()) || (FILTER != null && FILTER.contains(host));
+			OwnerResolver resolver = OWNER_RESOLVER.get();
+			if (needsOwner && resolver != null) { owner = resolver.resolve(); OWNER_RESOLVED.set(Boolean.TRUE); if (owner != null) CURRENT_OWNER.set(owner); }
+		}
+		if (owner != null && store != null && (store.isBypassed(owner, System.currentTimeMillis()) || store.isAllowed(owner, host, System.currentTimeMillis()))) {
+			DOCTOR_ALLOWED.set(Boolean.TRUE);
+			if (log) { Logger.getLogger().logLine("DOCTOR-ALLOW:" + host + " for " + owner); logNstats(false, host); }
+			return false;
+		}
 
 		if (FILTER == null)
 			result = false;
 		else
 			result = FILTER.contains(host);
+		if (result && owner != null && store != null) store.recordBlocked(owner, host, System.currentTimeMillis());
 
 		if (log)
 			logNstats(result, host);
@@ -213,6 +236,9 @@ public class DNSResponsePatcher {
 
 
 	private static boolean filterIP(String ip) {
+		String owner = CURRENT_OWNER.get();
+		DoctorStore store = DOCTOR_STORE;
+		if (Boolean.TRUE.equals(DOCTOR_ALLOWED.get()) || (owner != null && store != null && store.isBypassed(owner, System.currentTimeMillis()))) { okCnt++; return false; }
 		boolean result;
 
 		if (FILTER == null)

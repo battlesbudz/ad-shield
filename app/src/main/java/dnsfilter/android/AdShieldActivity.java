@@ -86,6 +86,7 @@ public class AdShieldActivity extends Activity {
         });
 
         addButton(root, R.string.setup_checklist, v -> startActivity(new Intent(this, SetupChecklistActivity.class)));
+        addButton(root, R.string.doctor_button, v -> startActivity(new Intent(this, DoctorActivity.class)));
         addButton(root, R.string.apps_bypass, v -> openAdvanced("bypass"));
         addButton(root, R.string.blocked_log, v -> openAdvanced("log"));
         addButton(root, R.string.advanced_settings, v -> startActivity(new Intent(this, DNSProxyActivity.class)));
