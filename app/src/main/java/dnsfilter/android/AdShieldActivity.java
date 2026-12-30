@@ -183,7 +183,7 @@ public class AdShieldActivity extends Activity {
     private static final class DNSFilterActivityConfig {
         static String get(String key, String fallback) {
             try {
-                return ConfigurationAccess.getLocal().getConfig().getProperty(key, fallback);
+                return DNSFilterService.DNSFILTER.getConfig().getProperty(key, fallback);
             } catch (Exception e) {
                 return fallback;
             }
