@@ -49,5 +49,5 @@ jobs:
           cp "$APK" ad-shield-0.2.0.apk
       - name: Upload APK to existing release
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: gh release upload v0.2.0 ad-shield-0.2.0.apk --clobber
