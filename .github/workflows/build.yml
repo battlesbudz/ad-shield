@@ -45,28 +45,36 @@ jobs:
         run: ./gradlew --no-daemon testDebugUnitTest
       - name: Build release APK
         run: ./gradlew --no-daemon assembleRelease
+      - name: Read app version
+        id: version
+        run: |
+          APP_VERSION="$(sed -n 's/^[[:space:]]*versionName[[:space:]]\+\"\([^\"]\+\)\".*/\1/p' app/build.gradle)"
+          echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          echo "app_version=$APP_VERSION" >> "$GITHUB_OUTPUT"
       - name: Prepare APK and metadata
         run: |
           APK="$(find app/build/outputs/apk/release -name '*.apk' -print -quit)"
-          cp "$APK" ad-shield-0.2.0.apk
-          ls -lh ad-shield-0.2.0.apk
-          sha256sum ad-shield-0.2.0.apk
+          cp "$APK" "ad-shield-${APP_VERSION}.apk"
+          ls -lh "ad-shield-${APP_VERSION}.apk"
+          sha256sum "ad-shield-${APP_VERSION}.apk"
           AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
           if [ -x "$AAPT2" ]; then
-            "$AAPT2" dump permissions ad-shield-0.2.0.apk
+            "$AAPT2" dump permissions "ad-shield-${APP_VERSION}.apk"
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: ad-shield-0.2.0
-          path: ad-shield-0.2.0.apk
+          name: ad-shield-${{ steps.version.outputs.app_version }}
+          path: ad-shield-${{ steps.version.outputs.app_version }}.apk
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES='Ad Shield 0.2.0 adds Fix-it Doctor for per-app timed fixes and reward passes. Based on personalDNSfilter by Ingo Zenz. Licensed under GPL-2.0.'
-          if gh release view v0.2.0 >/dev/null 2>&1; then
-            gh release edit v0.2.0 --title 'Ad Shield 0.2.0' --notes "$NOTES"
-            gh release upload v0.2.0 ad-shield-0.2.0.apk --clobber
+          TAG="v${APP_VERSION}"
+          TITLE="Ad Shield ${APP_VERSION}"
+          NOTES="Ad Shield ${APP_VERSION} includes X-ray. Based on personalDNSfilter by Ingo Zenz. Licensed under GPL-2.0."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+            gh release upload "$TAG" "ad-shield-${APP_VERSION}.apk" --clobber
           else
-            gh release create v0.2.0 ad-shield-0.2.0.apk --title 'Ad Shield 0.2.0' --notes "$NOTES"
+            gh release create "$TAG" "ad-shield-${APP_VERSION}.apk" --title "$TITLE" --notes "$NOTES"
           fi

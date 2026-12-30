@@ -26,7 +26,7 @@ Fix-it Doctor uses recent per-app blocked-site attribution to offer a 10-minute 
 
 ## APK size
 
-Version 0.2.0: 664,610 bytes. The target for 0.3.0 is under 764,610 bytes. Version 0.3.0: measured at release (update this one line with the CI artifact size).
+Version 0.2.0: 664,610 bytes. The target for 0.3.0 is under 764,610 bytes. Version 0.3.0: 675,333 bytes (+10,723 vs. 0.2.0); rebuilds may differ by a few bytes.
 
 ## First-time setup
 
