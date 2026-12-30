@@ -16,7 +16,7 @@
   <string name="doctor_old_android">This Android version cannot tell which app asked, so the Doctor cannot work here.</string>
   <string name="doctor_none">Nothing was blocked for this app in the last 15 minutes. Play with blocking on, then come back.</string>
   <string name="doctor_cap">Showing %1$d of %2$d. Only these 25 can be allowed.</string>
-  <string name="doctor_excluded">%1$d blocked events came from malware or phishing lists and are not offered.</string>
+  <string name="doctor_excluded">%1$d blocked sites are on malware or phishing lists and are not offered.</string>
   <string name="doctor_try">Try the fix for 10 minutes</string>
   <string name="doctor_reward">Reward pass (60 seconds)</string>
   <string name="doctor_keep">Keep this fix</string>
