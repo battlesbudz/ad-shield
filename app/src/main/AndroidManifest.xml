@@ -18,12 +18,22 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
 
+    <permission android:name="app.adshield.permission.READ_STATUS"
+        android:protectionLevel="signature"
+        android:label="Read Ad Shield status" />
+
     <application
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Theme.phttpp.TitleBar"
         android:usesCleartextTraffic="true"
         android:name=".PersonalDNSFilterApp">
+
+        <provider android:name=".StatusProvider"
+            android:authorities="app.adshield.blocker.status"
+            android:exported="true"
+            android:readPermission="app.adshield.permission.READ_STATUS"
+            android:writePermission="app.adshield.permission.READ_STATUS" />
 
         <activity
             android:name=".AdShieldActivity"
@@ -40,9 +50,9 @@
             android:label="@string/setup_checklist"
             android:exported="false" />
 
-        <activity android:name=".XRayActivity" android:label="X-ray: where apps talk" android:exported="false" />
+        <activity android:name=".XRayActivity" android:label="X-ray: where apps talk" android:exported="true" android:permission="app.adshield.permission.READ_STATUS" />
 
-        <activity android:name=".DoctorActivity" android:label="@string/doctor_title" android:exported="false" />
+        <activity android:name=".DoctorActivity" android:label="@string/doctor_title" android:exported="true" android:permission="app.adshield.permission.READ_STATUS" />
 
         <activity
             android:name=".dnsserverconfig.DNSServerConfigActivity"

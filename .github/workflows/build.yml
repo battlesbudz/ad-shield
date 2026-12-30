@@ -71,7 +71,7 @@ jobs:
         run: |
           TAG="v${APP_VERSION}"
           TITLE="Ad Shield ${APP_VERSION}"
-          NOTES="Ad Shield ${APP_VERSION} includes X-ray. Based on personalDNSfilter by Ingo Zenz. Licensed under GPL-2.0."
+          NOTES="Ad Shield ${APP_VERSION}. Based on personalDNSfilter by Ingo Zenz. Licensed under GPL-2.0."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
             gh release upload "$TAG" "ad-shield-${APP_VERSION}.apk" --clobber

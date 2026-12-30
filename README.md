@@ -6,6 +6,10 @@ The device is a small, slow tablet. The priorities are a small app, safety, tran
 
 Ad Shield is licensed under GPL-2.0 and is based on [personalDNSfilter](https://github.com/IngoZenz/personaldnsfilter) by Ingo Zenz. The `stalkerware-indicators` list is from [AssoEchap/stalkerware-indicators](https://github.com/AssoEchap/stalkerware-indicators), licensed CC BY 4.0.
 
+## Status interface
+
+Companion apps signed with the same key can read Ad Shield status through the read-only status provider using a signature permission. The interface exposes status only and has no remote toggle.
+
 ## X-ray
 
 Open **X-ray: where apps talk** from the main screen. It groups DNS destinations by the app attribution already used by Fix-it Doctor. X-ray keeps app first/last seen times, category counts, and up to 200 domains per app for 30 days in the app work directory. Writes are batched and throttled.
