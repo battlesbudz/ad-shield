@@ -49,9 +49,10 @@ public class DNSResponsePatcher {
 	private static final ThreadLocal<String> CURRENT_OWNER = new ThreadLocal<String>();
 	private static final ThreadLocal<Boolean> OWNER_RESOLVED = new ThreadLocal<Boolean>();
 	private static final ThreadLocal<Boolean> DOCTOR_ALLOWED = new ThreadLocal<Boolean>();
+	private static final ThreadLocal<Set<String>> XRAY_RECORDED = new ThreadLocal<Set<String>>();
 	public static void setDoctorStore(DoctorStore store) { DOCTOR_STORE = store; }
-	public static void setOwnerResolver(OwnerResolver resolver) { OWNER_RESOLVER.set(resolver); CURRENT_OWNER.remove(); OWNER_RESOLVED.set(Boolean.FALSE); }
-	public static void clearOwner() { OWNER_RESOLVER.remove(); CURRENT_OWNER.remove(); OWNER_RESOLVED.remove(); DOCTOR_ALLOWED.remove(); }
+	public static void setOwnerResolver(OwnerResolver resolver) { OWNER_RESOLVER.set(resolver); CURRENT_OWNER.remove(); OWNER_RESOLVED.set(Boolean.FALSE); XRAY_RECORDED.set(new HashSet<String>()); }
+	public static void clearOwner() { OWNER_RESOLVER.remove(); CURRENT_OWNER.remove(); OWNER_RESOLVED.remove(); DOCTOR_ALLOWED.remove(); XRAY_RECORDED.remove(); }
 
 
 	static {
@@ -112,10 +113,6 @@ public class DNSResponsePatcher {
 
 				if (type == 1 || type == 28) {
 					filter = filter || filter(queryHost, true);
-					OwnerResolver resolver = OWNER_RESOLVER.get();
-					String attributed = CURRENT_OWNER.get();
-					if (attributed == null && resolver != null) { attributed = resolver.cached(); if (attributed != null) CURRENT_OWNER.set(attributed); }
-					if (attributed != null && resolver != null) resolver.record(attributed, queryHost, filter);
 				}
 
 				short clss = buf.getShort(); // query class
@@ -200,6 +197,7 @@ public class DNSResponsePatcher {
 		}
 		if (owner != null && store != null && (store.isBypassed(owner, System.currentTimeMillis()) || store.isAllowed(owner, host, System.currentTimeMillis()))) {
 			DOCTOR_ALLOWED.set(Boolean.TRUE);
+			OwnerResolver resolver = OWNER_RESOLVER.get(); recordXRay(resolver, owner, host, false);
 			if (log) { Logger.getLogger().logLine("DOCTOR-ALLOW:" + host + " for " + owner); logNstats(false, host); }
 			return false;
 		}
@@ -209,11 +207,21 @@ public class DNSResponsePatcher {
 		else
 			result = FILTER.contains(host);
 		if (result && owner != null && store != null) store.recordBlocked(owner, host, System.currentTimeMillis());
+		OwnerResolver resolver = OWNER_RESOLVER.get();
+		if (owner == null && resolver != null) { owner = resolver.cached(); if (owner != null) CURRENT_OWNER.set(owner); }
+		recordXRay(resolver, owner, host, result);
 
 		if (log)
 			logNstats(result, host);
 
 		return result;
+	}
+
+	private static void recordXRay(OwnerResolver resolver, String owner, String host, boolean blocked) {
+		if (resolver == null || owner == null || host == null) return;
+		Set<String> recorded = XRAY_RECORDED.get(); if (recorded == null) { recorded = new HashSet<String>(); XRAY_RECORDED.set(recorded); }
+		String key = host.toLowerCase(java.util.Locale.US); while (key.endsWith(".")) key = key.substring(0,key.length()-1);
+		if (recorded.add(key)) resolver.record(owner, host, blocked);
 	}
 
 

@@ -14,9 +14,11 @@ Companion apps signed with the same key can read Ad Shield status through the re
 
 Open **X-ray: where apps talk** from the main screen. It groups DNS destinations by the app attribution already used by Fix-it Doctor. X-ray keeps app first/last seen times, category counts, and up to 200 domains per app for 30 days in the app work directory. Writes are batched and throttled.
 
-Allowed traffic is recorded only when the existing 10-second connection-owner cache has a recent entry. X-ray does not make a new `getConnectionOwnerUid` call on an allowed-query cache miss. That keeps the DNS path responsive on a slow device, but means some allowed traffic can be absent. Blocked traffic can use the owner lookup already needed by Doctor. Attribution can be missing on older Android versions or when Android reports a shared system owner.
+Allowed traffic is recorded when the owner is already known or when an active Doctor rule needs the existing owner lookup. X-ray does not make a new `getConnectionOwnerUid` call just to label an allowed query. Some allowed traffic can be absent when Android cannot match a request to an app or reports a shared system owner.
 
 Categories use these exact rules, in order: a domain found in `MALWARESOURCES.TXT` is **known-bad** and names its catching list; otherwise a suffix match in the bundled company map uses that map's ads or trackers category; otherwise a blocked domain is **ads**; otherwise it is **unknown**. Company matching is suffix-only on DNS label boundaries. Unmapped domains stay unknown. Known-bad lists are blocking lists too, so enabling one can block its domains; this does not add a separate X-ray blocking rule.
+
+In 0.3.2, X-ray records blocked destinations in the shared filter path and lists all installed apps. Some allowed destinations may still be missing when Android cannot match a request to an app; unknown stays unknown. Company names use an Exodus Privacy tracker snapshot (ODbL 1.0), curated suffixes, and HaGeZi native tracker lists (GPL-3.0), downloaded unmodified at runtime. Data sources are Exodus Privacy tracker data (ODbL 1.0, bundled snapshot), HaGeZi native tracker lists (GPL-3.0, downloaded unmodified), AssoEchap stalkerware indicators (CC BY 4.0), and personalDNSfilter upstream.
 
 X-ray lists requested and granted camera, microphone, location, contacts, and storage permissions. A flag is a reason to look, not an accusation. Known-bad notifications are limited to one per app per day, respect each app's mute switch and Android notification permission. Other activity appears in the in-app digest.
 
@@ -38,7 +40,7 @@ Version 0.2.0: 664,610 bytes. The target for 0.3.0 is under 764,610 bytes. Versi
 2. Open **Setup checklist**. In VPN settings, tap the gear next to Ad Shield and turn on **Always-on VPN**.
 3. Set the app battery use to **Unrestricted** so Android is less likely to stop it in the background.
 
-Autostart and filtering are enabled in the fresh-install configuration. The bundled filter sources update every seven days. Existing saved configuration is kept when upgrading, so existing list selections are not changed. Fresh installs enable the existing NetAPI compromised source and the AssoEchap stalkerware-indicators source; these malware-only sources populate `MALWAREHOSTS.TXT` for Doctor exclusion and `MALWARESOURCES.TXT` for X-ray source names. To opt in on an existing installation, enable these sources in list settings.
+Autostart and filtering are enabled in the fresh-install configuration. The bundled filter sources update every seven days. Existing saved configuration is kept when upgrading, with the retired `1Hosts-light` entry removed while preserving other list choices. 1Hosts Lite was removed from the defaults because it has been unmaintained since 2026-09-03; the other defaults cover it. Fresh installs enable the existing NetAPI compromised source and the AssoEchap stalkerware-indicators source; these malware-only sources populate `MALWAREHOSTS.TXT` for Doctor exclusion and `MALWARESOURCES.TXT` for X-ray source names. To opt in on an existing installation, enable these sources in list settings.
 
 The AssoEchap source is downloaded from https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/master/generated/hosts. It is a plain domain-per-line list accepted by the existing host parser.
 

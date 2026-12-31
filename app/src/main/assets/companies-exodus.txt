@@ -1,0 +1,559 @@
+# Tracker domain suffixes derived from Exodus Privacy ETIP export, snapshot 2026-12-30.
+# Source: https://etip.exodus-privacy.eu.org/trackers/export
+# Data: Exodus Privacy, Open Database License (ODbL) 1.0. This file is a separate database under ODbL 1.0; attribution: Exodus Privacy.
+# Format: suffix|tracker|category (ads|trackers). Unknown stays unknown.
+# Source SHA-256: 48e3c290db32f0b6f659e9181e5a8ae0b2d7a90597548dd37bac5f48302caeec
+# Entries: 553
+247realmedia.com|AppNexus|trackers
+2mdn.net|Google AdMob|ads
+3lift.com|TripleLift|ads
+4seeresults.com|Foresee|trackers
+a.fiksu.com|Fiksu|trackers
+a.tiles.mapbox.com|Mapbox|trackers
+a4.tl|Ad4Screen|ads
+aatkit.com|Add Apt Tr|trackers
+abtasty.com|ABTasty|trackers
+accengage.com|Ad4Screen|ads
+account.talkingdata.com|TalkingData|ads
+acrcloud.com|ACRCloud|trackers
+actv8technologies.com|Actv8me|ads
+ad-brix.com|Adbrix|trackers
+ad.cauly.co.kr|Cauly|ads
+ad.crwdcntrl.net|Lotame|trackers
+ad4game.com|Ad4Game|ads
+ad4push.com|Ad4Screen|ads
+ad4screen.com|Ad4Screen|ads
+adcolony.com|AdColony|ads
+adform.com|Adform|trackers
+adformdsp.net|Adform|trackers
+adfurikun.jp|Adfurikun|ads
+adj.st|Adjust|trackers
+adjust.com|Adjust|trackers
+adlibr.com|ADLIB|trackers
+adm.dynamicyield.com|Dynamic Yield|trackers
+admitad.com|Admitad|ads
+admixer.co.kr|Admixer|ads
+admixer.net|Admixer|ads
+adnxs.com|AppNexus|trackers
+adotsolution.com|Dawin|ads
+adproxy.fyber.com|Fyber|ads
+ads.adadapted.com|AdAdapted|ads
+ads.aerserv.com|AerServ|ads
+ads.glispa.com|Glispa Connect (Formerly Avocarrot)|trackers
+ads.heyzap.com|Heyzap (bought by Fyber)|trackers
+ads.mdotm.com|MDOTM|ads
+ads.pubmatic.com|PubMatic|ads
+ads.rubiconproject.com|Rubicon Project|trackers
+ads.tapdaq.com|Tapdaq|ads
+adsafeprotected.com|Integral Ad Science|trackers
+adserver.unityads.unity3d.com|Unity3d Ads|ads
+adservice.g.cn|Google AdMob|ads
+adsrvr.org|Smart|trackers
+adswizz.com|AdsWizz|trackers
+adtech.de|Millennial Media|trackers
+adtheorent.com|AdTheorent|trackers
+adx.adform.net|Adform|trackers
+adzerk.com|Kevel (formerly Adzerk)|ads
+adzerk.net|Kevel (formerly Adzerk)|ads
+agoodm.m.taobao.com|Umeng Push SDK|trackers
+agoodm.wapa.taobao.com|Umeng Push SDK|trackers
+akamai.vungle-cdn.vungle.com|Vungle|ads
+aktrack.pubmatic.com|PubMatic|ads
+alogsus.umeng.com|Umeng Common SDK logging|trackers
+amdc.m.taobao.com|Anet channel library|trackers
+amdc.taobao.net|Anet channel library|trackers
+amdc.wapa.taobao.com|Anet channel library|trackers
+amdcopen.m.taobao.com|Umeng Push SDK|trackers
+amobee.com|Amobee|trackers
+amplitude.com|Amplitude|trackers
+analytics-server.gimbal.com|Gimbal|trackers
+analytics.ad.daum.net|AdFit (Daum)|trackers
+analytics.localytics.com|Localytics|trackers
+analytics.mobile.yandex.net|AppMetrica|trackers
+analytics.social.unity.com|Unity3d Ads|ads
+analytics.tapad.com|Tapad|trackers
+analytics.yinzcam.com|Yinzcam Sobek|ads
+android-quinoa-config-prod.sense360eng.com|Sense360|trackers
+anvato.net|Anvato (A Google Company)|ads
+aotter.net|Aotter|trackers
+api-device.mocaplatform.com|MOCA|trackers
+api.adflake.com|Adflake|trackers
+api.airpush.com|Airpush|ads
+api.alphonso.tv|Alphonso|trackers
+api.altamob.com|Altamob|ads
+api.appsee.com|AppSee|trackers
+api.apptentive.com|Apptentive|trackers
+api.beaconinside.com|Square Metrics|trackers
+api.branch.io|Branch|trackers
+api.crittercism.com|Apteligent by VMWare (formerly Crittercism)|trackers
+api.crowdtangle.com|CrowdTangle|trackers
+api.dynamicyield.com|Dynamic Yield|trackers
+api.factual.com|Factual|trackers
+api.findgravy.com|Gravy Analytics|trackers
+api.generalmobi.com|GMobi - Go2Reach (General Mobile Corporation)|ads
+api.gimbal.com|Gimbal|trackers
+api.giphy.com|GIPHY Analytics|trackers
+api.hypertrack.com|HyperTrack|trackers
+api.infinario.com|Exponea|trackers
+api.keen.io|Keen|trackers
+api.myendpoint.io|X-Mode|trackers
+api.otherlevels.com|OtherLevels|trackers
+api.pingstart.com|PingStart|ads
+api.proximi.fi|Proximi.io|trackers
+api.pushspring.com|PushSpring|trackers
+api.safegraph.com|OpenLocate|trackers
+api.segment.io|Segment|trackers
+api.sentiance.com|Sentiance|trackers
+api.smartechmetrics.com|X-Mode|trackers
+api.swrve.com|Swrve|trackers
+api.taplytics.com|Taplytics|ads
+api.tiles.mapbox.com|Mapbox|trackers
+api.trillbit.com|Trillbit|trackers
+api.uca.cloud.unity3d.com|Unity3d Ads|ads
+api.vungle.akadns.net|Vungle|ads
+api.vungle.com|Vungle|ads
+api.weibo.com|Sino Weibo SDK|trackers
+api.weplan-app.com|Weplan|trackers
+api.wonderpush.com|WonderPush|trackers
+apidm.airpush.com|Airpush|ads
+apiinit.amap.com|AutoNavi / Amap|trackers
+apilocate.amap.com|AutoNavi / Amap|trackers
+apistaging.airpush.com|Airpush|ads
+apiv2.moengage.com|MoEngage|trackers
+app-config.enhance.co|Enhance|trackers
+app.chat.xiaomi.net|Xiaomi Push Service|trackers
+app.opentracker.net|Opentracker|trackers
+app.roximity.com|Roximity|trackers
+app.sina.cn|Sino Weibo SDK|trackers
+appboy.com|Braze (formerly Appboy)|ads
+appcelerator.com|Appcelerator Analytics|trackers
+appcelerator.net|Appcelerator Analytics|trackers
+appdynamics.com|Appdynamics|trackers
+appengage-video.fyber.com|Fyber|ads
+appengage-video.sponsorpay.com|Fyber SponsorPay|trackers
+appload.ingest.crittercism.com|Apteligent by VMWare (formerly Crittercism)|trackers
+applovin.com|AppLovin (MAX and SparkLabs)|ads
+applvn.com|AppLovin (MAX and SparkLabs)|ads
+appmetrica.yandex.com|AppMetrica|trackers
+appnext.com|Appnext|trackers
+appnexus.com|AppNexus|trackers
+appnexus.net|AppNexus|trackers
+appodeal.com|Appodeal|trackers
+appodealx.com|Appodeal|trackers
+apportal.airpush.com|Airpush|ads
+appsflyer.com|AppsFlyer|trackers
+apx.moatads.com|Moat|ads
+areametrics.com|Areametrics|trackers
+assets.tapad.com|Tapad|trackers
+ati-host.net|ATInternet|trackers
+auction.unityads.unity3d.com|Unity3d Ads|ads
+auditude.com|Auditude|trackers
+av1.xdrig.com|TalkingData|ads
+avazutracking.net|Avazu aNative|ads
+avocarrot.com|Glispa Connect (Formerly Avocarrot)|trackers
+axonix.com|Axonix|trackers
+backelite.com|Backelite|trackers
+backtrace.io|Backtrace|trackers
+banner.fyber.com|Fyber|ads
+banners-slb.mobile.yandex.net|AppMetrica|trackers
+banners.mobile.yandex.net|AppMetrica|trackers
+batch.com|Batch|trackers
+bd.vungle.com|Vungle|ads
+beta.airpush.com|Airpush|ads
+billboard.vungle.com|Vungle|ads
+bm.adentifi.com|AdTheorent|trackers
+brahe.apptimize.com|Apptimize|trackers
+bugly.qq.com|Bugly|trackers
+c.betrad.com|Crownpeak|trackers
+c2i.startappnetwork.com|Startapp|ads
+c2s.startappnetwork.com|Startapp|ads
+cdn-api.admost.com|Admost|ads
+cdn-api.swirl.com|Swirl|trackers
+cdn-highwinds.unityads.unity3d.com|Unity3d Ads|ads
+cdn-lb.vungle.com|Vungle|ads
+cdn.dynamicyield.com|Dynamic Yield|trackers
+cdn.gigya.com|SAP CDC (Gigya)|trackers
+cdn.unityads.unity3d.com|Unity3d Ads|ads
+cdn1.gigya.com|SAP CDC (Gigya)|trackers
+cdn1.sponsorpay.com|Fyber SponsorPay|trackers
+cdn2.gigya.com|SAP CDC (Gigya)|trackers
+cdn2.sponsorpay.com|Fyber SponsorPay|trackers
+cdn3.gigya.com|SAP CDC (Gigya)|trackers
+cdn3.sponsorpay.com|Fyber SponsorPay|trackers
+cdn4.sponsorpay.com|Fyber SponsorPay|trackers
+cdnap.airpush.com|Airpush|ads
+cdns.us1.gigya.com|SAP CDC (Gigya)|trackers
+cedexis-radar.net|Cedexis Radar|trackers
+cedexis.com|Cedexis Radar|trackers
+cgicol.amap.com|AutoNavi / Amap|trackers
+chartbeat.com|Chartbeat|trackers
+chartbeat.net|Chartbeat|trackers
+chartboost.com|ChartBoost|trackers
+ci.vungle.com|Vungle|ads
+click-haproxy.supersonicads.com|Supersonic Ads|trackers
+click.dawin.tv|Dawin|ads
+cloud.xdrig.com|TalkingData|ads
+cloudmobi.net|Cloudmobi|trackers
+cmcm.com|Cheetah Ads|trackers
+cmnsguider.yunos.com|Umeng Common SDK logging|trackers
+colocator.net|Colocator|trackers
+commander1.com|TagCommander (Commanders Act.)|trackers
+comscore.com|ComScore|ads
+config.uca.cloud.unity3d.com|Unity3d Ads|ads
+config.unityads.unity3d.com|Unity3d Ads|ads
+content.swrve.com|Swrve|trackers
+control.kochava.com|Kochava|ads
+conversantmedia.com|Conversant|trackers
+crashlytics.com|Google CrashLytics|trackers
+criteo.com|Criteo|trackers
+ct.pinterest.com|Pinterest|trackers
+cuebiq.com|Cuebiq|trackers
+cws.conviva.com|Conviva|trackers
+cx.ssacdn.com|Supersonic Ads|trackers
+data-location.enhance.co|Enhance|trackers
+data.altbeacon.org|AltBeacon|trackers
+data.de.coremetrics.com|IBM Digital Analytics|trackers
+data.vungle.com|Vungle|ads
+databerries.com|Teemo|trackers
+david.gigya-cs.com|SAP CDC (Gigya)|trackers
+dbankcloud.cn|Huawei Mobile Services (HMS) Core|ads
+dbankcloud.com|Huawei Mobile Services (HMS) Core|ads
+dbankcloud.ru|Huawei Mobile Services (HMS) Core|ads
+de.ioam.de|INFOnline|trackers
+debug.aerserv.com|AerServ|ads
+deliver.oztam.com.au|OzTAM|trackers
+deltadna.net|deltaDNA|trackers
+demdex.net|Demdex|trackers
+device-api.asnapieu.com|Urbanairship|trackers
+devices.carnivalmobile.com|Carnival|trackers
+dispatcher.mng-ads.com|MAdvertise|trackers
+display.io|Display|trackers
+dmtry.com|Google AdMob|ads
+dorangesource.alicdn.com|Anet channel library|trackers
+doubleclick.com|Google AdMob|ads
+doubleclick.net|Google AdMob|ads
+dov-e.com|DOV-E|ads
+duapps.com|Duapps|trackers
+dynatrace.com|Dynatrace|trackers
+e-ssl.apsalar.com|Apsalar|ads
+e.apsalar.com|Apsalar|ads
+effectivemeasure.net|Effective Measure (Narratiive)|trackers
+ehawk.com|Ehawk|trackers
+emarsys.net|Emarsys Engage|trackers
+en.papayamobile.com|Papaya|trackers
+engine.fyber.com|Fyber|ads
+engine.sponsorpay.com|Fyber SponsorPay|trackers
+estimote.com|Estimote|trackers
+etl.tindersparks.com|Tinder Analytics|trackers
+eulerian.com|Eulerian|trackers
+eum-appdynamics.com|Appdynamics|trackers
+event.split.io|Split|trackers
+events.uber.com|Uber Analytics|trackers
+evt.tamoco.com|Tamoco|trackers
+exp.glispa.com|Glispa Connect (Formerly Avocarrot)|trackers
+fastlane.rubiconproject.com|Rubicon Project|trackers
+files.adform.net|Adform|trackers
+firebase.com|Google Firebase Analytics|trackers
+flurry.com|Flurry|ads
+foresee.com|Foresee|trackers
+foreseeresults.com|Foresee|trackers
+frm.acuant.net|Acuant|trackers
+fwmrm.net|FreeWheel|ads
+fyc.heyzap.com|Heyzap (bought by Fyber)|trackers
+g.jwpsrv.com|JW Player|trackers
+gads.pubmatic.com|PubMatic|ads
+gemius.pl|Gemius HeatMap|trackers
+geo.moatads.com|Moat|ads
+geodata.otherlevels.com|OtherLevels|trackers
+glassboxdigital.io|Glassbox|trackers
+glympse.com|Glympse|trackers
+go.admost.com|Admost|ads
+go.link|Adjust|trackers
+google-analytics.com|Google Analytics|trackers
+googleadservices.com|Google AdMob|ads
+googlesyndication.com|Google AdMob|ads
+graph.accountkit.com|AccountKit|trackers
+grid.amap.com|AutoNavi / Amap|trackers
+guide-acs.m.taobao.com|Anet channel library|trackers
+gw.alicdn.com|Anet channel library|trackers
+heapanalytics.com|Heap|trackers
+helpshift.com|HelpShift|trackers
+hicloud.com|Huawei Mobile Services (HMS) Core|ads
+hockeyapp.net|HockeyApp|trackers
+houndify.com|Houndify|trackers
+hyprmx.com|HyprMX|ads
+i.4see.mobi|Foresee|trackers
+i.snssdk.com|SNS SDK(bytedance)|ads
+iasds01.com|Integral Ad Science|trackers
+image2.pubmatic.com|PubMatic|ads
+img-cloudflare-2.haizap.com|Heyzap (bought by Fyber)|trackers
+img-cloudflare.haizap.com|Heyzap (bought by Fyber)|trackers
+ingest.vungle.com|Vungle|ads
+init.supersonicads.com|Supersonic Ads|trackers
+inlocomedia.com|In Loco|trackers
+inmobi.cn|Inmobi|trackers
+inmobi.com|Inmobi|trackers
+inmobi.info|Inmobi|trackers
+inmobi.net|Inmobi|trackers
+inmobi.us|Inmobi|trackers
+inmobicdn.com|Inmobi|trackers
+inmobicdn.net|Inmobi|trackers
+inputs.alooma.com|Alooma|trackers
+inrix.com|Inrix|trackers
+inrix.io|Inrix|trackers
+instreamatic.com|Instreamatic (Adman)|ads
+integralads.com|Integral Ad Science|trackers
+interstitial.fyber.com|Fyber|ads
+ipqualityscore.com|IPQualityScore|trackers
+ipsws.indooratlas.com|IndoorAtlas|trackers
+is.snssdk.com|SNS SDK(bytedance)|ads
+jaeger.vungle.com|Vungle|ads
+jiguang.cn|JiGuang Aurora Mobile JPush|trackers
+js.moatads.com|Moat|ads
+jwpltx.com|JW Player|trackers
+kiip.me|Kiip|ads
+kontakt.io|Kontakt|trackers
+krxd.net|Audience Studio (Krux)|trackers
+kvinit-prod.api.kochava.com|Kochava|ads
+lbs.amap.com|AutoNavi / Amap|trackers
+leanplum.com|LeanPlum|trackers
+ligatus.com|Ligatus|trackers
+lisnr.com|Lisnr|trackers
+loadus.exelator.com|Exelate (A Nielsen Company)|trackers
+locuslabs.com|Locuslabs|trackers
+log.pinterest.com|Pinterest|trackers
+loggly.com|Loggly|trackers
+login.microsoftonline.com|Mobile Engagement|trackers
+logs.amap.com|AutoNavi / Amap|trackers
+ltv-data-api.kube-prod.vungle.com|Vungle|ads
+m.airpush.com|Airpush|ads
+m.talkingdata.com|TalkingData|ads
+m2m-api.inmarket.com|InMarket|trackers
+m5.amap.com|AutoNavi / Amap|trackers
+management.azure.com|Mobile Engagement|trackers
+manifest.localytics.com|Localytics|trackers
+map.baidu.com|Baidu Maps|trackers
+map.qq.com|WeChat Location|trackers
+marketo.com|Marketo (an Adobe Company)|trackers
+marketo.net|Marketo (an Adobe Company)|trackers
+mars.telequid.com|TeleQuid|trackers
+matomo.org|Matomo (Piwik)|trackers
+mb.moatads.com|Moat|ads
+mbe-cdn.fyber.com|Fyber|ads
+mc.yandex.ru|AppMetrica|trackers
+md-a-c.apptimize.com|Apptimize|trackers
+md-a-s.apptimize.com|Apptimize|trackers
+mdn.otherlevels.com|OtherLevels|trackers
+med-api.admost.com|Admost|ads
+med.heyzap.com|Heyzap (bought by Fyber)|trackers
+media.net|Millennial Media|trackers
+medicscan.acuant.net|Acuant|trackers
+metrics.adflake.com|Adflake|trackers
+metrics.brightcove.com|Brightcove|trackers
+millennialmedia.com|Millennial Media|trackers
+mixpanel.com|MixPanel|trackers
+mktoedge.com|Marketo (an Adobe Company)|trackers
+mktorest.com|Marketo (an Adobe Company)|trackers
+mktossl.com|Marketo (an Adobe Company)|trackers
+mng-ads.com|Google AdMob|ads
+moat.com|Moat|ads
+mobclix.com|Axonix|trackers
+mobile-http-intake.logs.datadoghq.com|Datadog|trackers
+mobile-sdk-resources.jumio.com|Jumio|trackers
+mobile.mng-ads.com|MAdvertise|trackers
+mobileapptracking.com|Tune|trackers
+mobpowertech.com|MobPower|ads
+mobvista.com|Mobvista|trackers
+monitoring.vungle.com|Vungle|ads
+moodpresence.com|Moodmedia|ads
+mopub.com|Twitter MoPub|ads
+mparticle.com|mParticle|trackers
+mqtt.evrythng.com|EVRYTHNG|trackers
+nativex.com|NativeX|trackers
+newrelic.com|New Relic|trackers
+nexage.com|Nexage|trackers
+nexus.ensighten.com|Ensighten|trackers
+nr-data.net|New Relic|trackers
+nv-sdk.jumio.com|Jumio|trackers
+offer.fyber.com|Fyber|ads
+omniture.com|Omniture|trackers
+omtrdc.net|Omniture|trackers
+onesignal.com|OneSignal|trackers
+onesto.re|ONEstore|trackers
+ooyala.com|Ooyala|ads
+openx.com|OpenX|ads
+openx.net|OpenX|ads
+openx.org|OpenX|ads
+optimized-by.rubiconproject.com|Rubicon Project|trackers
+optimizely.com|Optimizely|trackers
+optimizelyapis.com|Optimizely|trackers
+ossgw.alicdn.com|Anet channel library|trackers
+ouplog.umeng.com|Umeng Common SDK logging|trackers
+outbrain.com|OutBrain|trackers
+outcome.supersonicads.com|Supersonic Ads|trackers
+ow-gateway.supersonicads.com|Supersonic Ads|trackers
+p.jwpcdn.com|JW Player|trackers
+partner-service.link|Lenddo|trackers
+persona.ly|Persona.ly|trackers
+ping.tapylitics.com|Taplytics|ads
+pingback.giphy.com|GIPHY Analytics|trackers
+pixel-tracking.sonic-us.supersonicads.com|Supersonic Ads|trackers
+pixel.mathtag.com|MediaMath|trackers
+pixel.moatads.com|Moat|ads
+pixel.rubiconproject.com|Rubicon Project|trackers
+pixel.tapad.com|Tapad|trackers
+plbslog.umeng.com|Umeng Common SDK logging|trackers
+prebid.org|Prebid Mobile|ads
+presage.io|Ogury Presage|trackers
+profile.localytics.com|Localytics|trackers
+prov.alphonso.tv|Alphonso|trackers
+proximitykit.radiusnetworks.com|Radius Networks|trackers
+public-trace-http-intake.logs.datadoghq.com|Datadog|trackers
+pubnative.net|PubNative|ads
+pubnub.com|PubNub|trackers
+push.xdrig.com|TalkingData|ads
+pushwoosh.com|Pushwoosh|trackers
+px.dynamicyield.com|Dynamic Yield|trackers
+px.moatads.com|Moat|ads
+pyze.com|Pyze|trackers
+qualtrics.com|Qualtrics|trackers
+quantcast.com|Quantcast|trackers
+quantcast.net|Quantcast|trackers
+quinoa-personal-identify-prod.sense360eng.com|Sense360|trackers
+rayjump.com|Mintegral|ads
+rec.replay.answerscloud.com|Foresee|trackers
+recommender.scarabresearch.com|Emarsys Predict|trackers
+registration.gimbal.com|Gimbal|trackers
+report.appmetrica.yandex.net|AppMetrica|trackers
+restapi.amap.com|AutoNavi / Amap|trackers
+revenuecat.com|RevenueCat|trackers
+rich.otherlevels.com|OtherLevels|trackers
+rtb.adentifi.com|AdTheorent|trackers
+rtb.platform.glispa.com|Glispa Connect (Formerly Avocarrot)|trackers
+rum-http-intake.logs.datadoghq.com|Datadog|trackers
+rv-gateway.supersonicads.com|Supersonic Ads|trackers
+s4m.io|S4M|trackers
+sailthru.com|Sailthru|trackers
+sam4m.com|S4M|trackers
+saspreview.com|Smart|trackers
+scandit.com|Scandit|trackers
+schibsted.com|Schibsted|trackers
+schibsted.io|Schibsted|trackers
+scorecardresearch.com|Score Card Research|trackers
+sdk-assets.localytics.com|Localytics|trackers
+sdk-info.gimbal.com|Gimbal|trackers
+sdk.adbuddiz.com|AdBuddiz|ads
+sdk.adincube.com|Adincube|trackers
+sdk.adotmob.com|Adot|trackers
+sdk.appbrain.com|AppBrain|trackers
+sdk.fiksu.com|Fiksu|trackers
+sdk.follow-apps.com|FollowAnalytics|trackers
+sdk.foursquare.com|Pilgrim by Foursquare|trackers
+sdk.gpshopper.com|GPShopper|trackers
+sdk.predic.io|PredicIO|ads
+sdk.split.io|Split|trackers
+sdk6.ibm.xtify.com|IBM Mobile Marketing (Acoustic)|ads
+segment.com|Segment|trackers
+sejs.moatads.com|Moat|ads
+service.fyber.com|Fyber|ads
+service.weibo.com|Sino Weibo SDK|trackers
+services.assureid.net|Acuant|trackers
+serving-sys.com|Sizmek|trackers
+shopkick.com|Shopkick|trackers
+shopkick.de|Shopkick|trackers
+signal360.com|Signal360|trackers
+silverpush.co|SilverPush|trackers
+silverpush.com|SilverPush|trackers
+simage2.pubmatic.com|PubMatic|ads
+singlespot.com|Singlespot|trackers
+smaato.net|Smaato|trackers
+smartadserver.com|Smart|trackers
+smartadserver.ru|Smart|trackers
+smartlook.com|SmartLook|trackers
+sonicnotify.com|Signal360|trackers
+soom.la|Soomla|trackers
+ssl.vungle.com|Vungle|ads
+st.dynamicyield.com|Dynamic Yield|trackers
+stags.bluekai.com|BlueKai (acquired by Oracle)|trackers
+startappservice.com|Startapp|ads
+startup.mobile.yandex.net|AppMetrica|trackers
+static.ssacdn.com|Supersonic Ads|trackers
+statistics.videofarm.daum.net|AdFit (Daum)|trackers
+stats.aws.rubiconproject.com|Rubicon Project|trackers
+stats.unity3d.com|Unity3d Ads|ads
+supersonic.com|Supersonic Ads|trackers
+sygic-api.infinario.com|Exponea|trackers
+sync.adotmob.com|Adot|trackers
+sync2ad.com|Sync2Ad|trackers
+synerise.com|Synerise|ads
+sypi.gpshopper.com|GPShopper|trackers
+taboola.com|Taboola|trackers
+tagcommander.com|TagCommander (Commanders Act.)|trackers
+tags.bluekai.com|BlueKai (acquired by Oracle)|trackers
+tags.otherlevels.com|OtherLevels|trackers
+tap2-cdn.rubiconproject.com|Rubicon Project|trackers
+tapestry.tapad.com|Tapad|trackers
+tapjoy.com|Tapjoy|trackers
+tapjoyads.com|Tapjoy|trackers
+target.my.com|myTarget|ads
+tdm.qq.com|Tencent TDA|trackers
+teads.tv|Teads|ads
+tealiumiq.com|Tealium|trackers
+tele.fm|Cifrasoft|ads
+templates.glispaconnect.com|Glispa Connect (Formerly Avocarrot)|trackers
+tiqcdn.com|Tealium|trackers
+tm.amap.com|AutoNavi / Amap|trackers
+track.adform.net|Adform|trackers
+tracker-api.my.com|myTracker|trackers
+tracker.adotmob.com|Adot|trackers
+tracker.fyber.com|Fyber|ads
+trck.at|HyperTrack|trackers
+trk.glispa.com|Glispa Connect (Formerly Avocarrot)|trackers
+trk.pinterest.com|Pinterest|trackers
+tusdk.com|Tutucloud|trackers
+txn.ingest.crittercism.com|Apteligent by VMWare (formerly Crittercism)|trackers
+ua.supersonicads.com|Supersonic Ads|trackers
+ulogs.umeng.com|Umeng Common SDK logging|trackers
+ulogs.umengcloud.com|Umeng Common SDK logging|trackers
+ultimedia.com|Ultimedia|trackers
+umeng.com|Umeng Analytics|trackers
+umengacs.m.taobao.com|Umeng Push SDK|trackers
+umengjmacs.m.taobao.com|Umeng Push SDK|trackers
+urbanairship.com|Urbanairship|trackers
+usebutton.com|Button|trackers
+v.ssacdn.com|Supersonic Ads|trackers
+v.vungle.com|Vungle|ads
+vectaury.io|Vectaury|trackers
+verify.uxcam.com|UXCam|trackers
+video-ads.rubiconproject.com|Rubicon Project|trackers
+video-interstitial-assets-cdn.fyber.com|Fyber|ads
+video.fyber.com|Fyber|ads
+wap.amap.com|AutoNavi / Amap|trackers
+wb.amap.com|AutoNavi / Amap|trackers
+weborama.fr|Weborama|trackers
+weborama.net|Weborama|trackers
+webtrends.com|Webtrends|trackers
+webview.unityads.unity3d.com|Unity3d Ads|ads
+weibo.cn|Sino Weibo SDK|trackers
+widespace.com|Widespace|trackers
+widget.weibo.com|Sino Weibo SDK|trackers
+wootric.com|Wootric|trackers
+wootric.com.herokudns.com|Wootric|trackers
+ws.findgravy.com|Gravy Analytics|trackers
+ws.otherlevels.com|OtherLevels|trackers
+www.5rocks.io|Tapjoy|trackers
+www.googletagmanager.com|Google Tag Manager|trackers
+www.googletagservices.com|Google Tag Manager|trackers
+www.supersonicads.com|Supersonic Ads|trackers
+wzrkt.com|CleverTap|trackers
+x.heyzap.com|Heyzap (bought by Fyber)|trackers
+yieldlab.net.edgekey.net|Yieldlab|trackers
+yoc-performance.com|YOC VIS.X|ads
+yoc.com|YOC VIS.X|ads
+youmi.net|Youmi|trackers
+yt.moatads.com|Moat|ads
+yts.moatads.com|Moat|ads
+yuntuapi.amap.com|AutoNavi / Amap|trackers
+z.moatads.com|Moat|ads
+zapr.in|Zapr|ads
+zucks.net|Zucks|trackers

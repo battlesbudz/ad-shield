@@ -348,6 +348,7 @@ public class DNSFilterManager extends ConfigurationAccess  {
 
 		Properties currentConfig = new Properties();
 		currentConfig.load(new ByteArrayInputStream(currentCfgStr.getBytes()));
+		FilterListMigration.removeRetired(currentConfig);
 
 		Properties previousDefaults = null;
 		if (config_Previous_Defaults != null) {

@@ -5,8 +5,8 @@ android {
 
     defaultConfig {
         applicationId "app.adshield.blocker"
-        versionCode 4
-        versionName "0.3.1"
+        versionCode 5
+        versionName "0.3.2"
         minSdkVersion 17
         //noinspection EditedTargetSdkVersion
         targetSdkVersion 36

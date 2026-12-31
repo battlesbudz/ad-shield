@@ -38,3 +38,9 @@ appsflyer.com|AppsFlyer|trackers
 branch.io|Branch|trackers
 onesignal.com|OneSignal|trackers
 sentry.io|Sentry|trackers
+moloco.com|Moloco|ads
+appmetrica.yandex.net|Yandex AppMetrica|trackers
+tiktokpangle.us|Pangle|ads
+applvn.com|AppLovin|ads
+inner-active.mobi|ironSource|ads
+maxesads.com|MaxesAds|ads
