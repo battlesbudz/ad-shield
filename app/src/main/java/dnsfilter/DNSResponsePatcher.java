@@ -26,6 +26,7 @@ package dnsfilter;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.nio.ByteBuffer;
+import java.util.HashSet;
 import java.util.Set;
 
 import util.Logger;
