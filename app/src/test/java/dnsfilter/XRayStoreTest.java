@@ -14,4 +14,39 @@ public class XRayStoreTest {
     @Test public void digestAndExportArePlainAndTransparent(){XRayStore s=new XRayStore();s.record("pkg.game","bad.test","known-bad",null,"stalkerware-indicators",true,1234);s.record("pkg.game","open.test","unknown",null,null,false,1235);XRayStore.App a=s.snapshot(1235).get(0);assertEquals("Today: 1 apps, 1 blocked, 1 unknown, 1 known-bad",XRayStore.digest(Collections.singletonList(a)));String text=XRayStore.export(a);assertTrue(text.contains("bad.test"));assertTrue(text.contains("blocked | list: stalkerware-indicators"));assertTrue(text.contains("reason to look, not an accusation"));}
     @Test public void lastSeenDoesNotMoveBackwardWithClock(){XRayStore s=new XRayStore();s.record("app","x.test","ads",null,null,true,100);s.record("app","x.test","ads",null,null,true,50);assertEquals(100,s.snapshot(100).get(0).domains.get(0).lastSeen);}
     @Test public void serializesMuteCountersAndDomains(){XRayStore s=new XRayStore();s.record("app","x.test","ads","Google",null,true,5);s.mute("app",true);XRayStore c=XRayStore.deserialize(s.serialize());XRayStore.App a=c.snapshot(5).get(0);assertTrue(a.muted);assertEquals("Google",a.domains.get(0).company);assertEquals(1,a.ads);}
+    @Test public void todayCountersUseLocalDayNotUtcDay(){
+        TimeZone original=TimeZone.getDefault();
+        TimeZone eastern=TimeZone.getTimeZone("America/New_York");
+        try{
+            TimeZone.setDefault(eastern);
+            long evening=localTime(eastern,2026,Calendar.DECEMBER,31,18,57);
+            long afterUtcMidnight=localTime(eastern,2026,Calendar.DECEMBER,31,19,5);
+            long afterLocalMidnight=localTime(eastern,2027,Calendar.JANUARY,1,0,5);
+            assertEquals(XRayStore.localDay(evening,eastern),XRayStore.localDay(afterUtcMidnight,eastern));
+            assertEquals(XRayStore.localDay(evening,eastern)+1,XRayStore.localDay(afterLocalMidnight,eastern));
+            XRayStore s=new XRayStore();
+            s.record("app","ads.test","ads",null,null,true,evening);
+            s.record("app","open.test","unknown",null,null,false,evening);
+            XRayStore.App sameEvening=s.snapshot(afterUtcMidnight).get(0);
+            assertEquals(1,sameEvening.todayAds);
+            assertEquals(1,sameEvening.todayUnknown);
+            assertEquals(1,sameEvening.todayBlocked);
+            assertEquals("Today: 1 apps, 1 blocked, 1 unknown, 0 known-bad",XRayStore.digest(Collections.singletonList(sameEvening)));
+            XRayStore.App nextDay=s.snapshot(afterLocalMidnight).get(0);
+            assertEquals(0,nextDay.todayAds);
+            assertEquals(0,nextDay.todayUnknown);
+            assertEquals(0,nextDay.todayBlocked);
+            assertEquals(1,nextDay.ads);
+            assertEquals(1,nextDay.unknown);
+            assertEquals(2,nextDay.total());
+        }finally{
+            TimeZone.setDefault(original);
+        }
+    }
+    private static long localTime(TimeZone zone,int year,int month,int day,int hour,int minute){
+        Calendar c=Calendar.getInstance(zone);
+        c.clear();
+        c.set(year,month,day,hour,minute,0);
+        return c.getTimeInMillis();
+    }
 }
